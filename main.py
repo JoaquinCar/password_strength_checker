@@ -83,13 +83,25 @@ def main():
         min_digits = args.min_digits
         min_special = args.min_special
         
-        print(f'Password: {password}')
-        print(f'Minimum uppercase: {min_upper}')
-        print(f'Minimum lowercase: {min_lower}')
-        print(f'Minimum digits: {min_digits}')
-        print(f'Minimum special: {min_special}')
         
-        # TODO: Llamar a check_password_strength()
+        # Llamar a check_password_strength()
+        result = checker.check_password_strength(
+            password, 
+            min_length=16, # Default hardcoded in main for now, ideally should be arg but parser doesn't have it for check
+            min_upper=min_upper, 
+            min_lower=min_lower, 
+            min_digits=min_digits, 
+            min_special=min_special
+        )
+        
+        print("\n--- Results ---")
+        print(f"Strength: {result['strength']}")
+        print(f"Score: {result['score']}/{result['max_score']}")
+        
+        if result['feedback']:
+            print("\nFeedback:")
+            for item in result['feedback']:
+                print(f"- {item}")
         
     elif args.command == 'generate':
         # Acceder a argumentos de GENERATE
