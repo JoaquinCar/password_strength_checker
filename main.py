@@ -3,6 +3,7 @@ import re
 import string
 import random
 import checker
+import generator
 
 def main():
     # Parser principal
@@ -109,10 +110,16 @@ def main():
         use_symbols = not args.no_symbols
         
         print(f'Generating password...')
-        print(f'Length: {length}')
-        print(f'Use symbols: {use_symbols}')
         
-        # TODO: Llamar a generate_password()
+        try:
+            password = generator.generate_password(
+                length=length,
+                use_special=use_symbols,
+                min_special=1 if use_symbols else 0
+            )
+            print(f"\nGenerated Password: {password}")
+        except ValueError as e:
+            print(f"Error: {e}")
         
     else:
         # Si no se especificó comando
